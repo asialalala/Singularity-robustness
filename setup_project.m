@@ -6,11 +6,11 @@ addpath(projectFolder);
 
 assignin('base', 'L1', 1.0);
 assignin('base', 'L2', 0.8);
-assignin('base', 'initial_q', [0; 0]);
-assignin('base', 'target', [1.25; 0.65]);
-assignin('base', 'Kp', 2.0);
+assignin('base', 'initial_q', [pi/4; 0]);
+assignin('base', 'target', [0; -1.8]);
+assignin('base', 'Kp', 0.02); % It should be small
 assignin('base', 'simulation_time', 8.0);
-assignin('base', 'algorithm_selection', 1); % Select algorithm here
+assignin('base', 'algorithm_selection', 2); % Select algorithm here
 
 % Validate targets against the exact workspace limits used by this example.
 configuredTarget = evalin('base', 'target');
