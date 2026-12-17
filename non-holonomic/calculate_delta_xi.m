@@ -5,7 +5,7 @@ case 1 % 1. funckja wymierna
     ad = abs(det(D_mat));
     beta = ad/(1+ad);
     delta_xi = -gamma * (J' / (D_mat*beta + (1-beta)*I)) * e_k;
-case 2 % 2. tw. Hadamana SŁABE BO CZASEM DZIELI PRZEZ 0
+case 2 % 2. tw. Hadamarda SŁABE BO CZASEM DZIELI PRZEZ 0
     ad = abs(det(D_mat));
     m = prod(vecnorm(D_mat,2,2));
     if ad ~= 0 && m ~= 0

@@ -2,7 +2,7 @@ clear all; close all
 
 %% konfiguracja
 info = 0; % 1 - czy wyswietlac info o osobliwosciach
-var = 3; % 1 - funckja wymierna, 2 - tw. Hadamana, 3 - własnoci szczególne, 4 - DLS, 5 - transpozycja
+var = 6; % 1 - funckja wymierna, 2 - tw. Hadamana, 3 - własnoci szczególne, 4 - DLS, 5 - transpozycja
 %% algorytm 
 % horyzont sterowania
 Tmax = 1;
@@ -13,11 +13,11 @@ G = @(q) [cos(q(3)), 0; sin(q(3)), 0; 0, 1];
 dqdt = @(t, q, u) G(q) * u;
 k_fun = @(q) q;
 
-% parametryzacja sterowania, baza Taylora
+% parametryzacja sterowania, baza Fouriera
 T = Tmax;
 lambda = [0.1, 0.1, 0.1, 0.1]';
-P = @(t) [cos(1*pi*t/T), sin(1*pi*t/T), 0,             0;
-            0,           0,             cos(2*pi*t/T), sin(2*pi*t/T)];
+P = @(t) [1, sin(1*pi*t/T), 0,             0;
+            0,           0,             1, sin(2*pi*t/T)];
 
 % układ zlinearyzowany
 A = @(t, q, u) [0, 0, -sin(q(3))*u(1); 0, 0, cos(q(3))*u(1); 0, 0, 0];
@@ -61,8 +61,7 @@ for k = 1:N_iter
     for i = 1:N 
         t_i = t_grid(i); 
         q_i = S_sol(i, 1:3)';
-        % J\_lambda(t) =  Phi(T, t\_i) \* B(t\_i, q\_i) \* P(t\_i) 
-        J_t(:, :, i) =  Phi_T_t(:, :, i) * B(t_i, q_i) * P(t_i); 
+        J_t(:, :, i) =  Phi_T_t(:, :, i) * B(t_i, q_i) *P(t_i); % ?
     end
     
     J_lambda = C *trapz(t_grid, J_t, 3);
